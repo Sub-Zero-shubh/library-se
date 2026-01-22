@@ -1,0 +1,62 @@
+➜  library-se git:(feature/sprint-2) ✗ python3 -m unittest discover tests -p "test_*.py" -v
+test_library (unittest.loader._FailedTest.test_library) ... ERROR
+
+======================================================================
+ERROR: test_library (unittest.loader._FailedTest.test_library)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_library
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/shubzero/library-se/tests/test_library.py", line 8
+    [span_3](start_span)self.assertIn("101", lib.books)[span_3](end_span)
+                        ^^^^
+SyntaxError: invalid syntax
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)➜  library-se git:(feature/sprint-2) ✗ python3 -m unittest discover tests -p "test_*.py" -v
+test_library (unittest.loader._FailedTest.test_library) ... ERROR
+
+======================================================================
+ERROR: test_library (unittest.loader._FailedTest.test_library)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_library
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/home/shubzero/library-se/tests/test_library.py", line 8
+    [span_3](start_span)self.assertIn("101", lib.books)[span_3](end_span)
+                        ^^^^
+SyntaxError: invalid syntax
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)class Library:
+    def __init__(self):
+        self.books = {} 
+
+    def add_book(self, book_id, title, author):
+        if book_id in self.books:
+            [span_0](start_span)raise ValueError("Duplicate Book ID")[span_0](end_span)
+        self.books[book_id] = {"title": title, "author": author, "status": "Available"}
+
+    def borrow_book(self, book_id):
+        if self.books[book_id]["status"] == "Borrowed":
+            [span_1](start_span)raise ValueError("Already borrowed")[span_1](end_span)
+        self.books[book_id]["status"] = "Borrowed"
+
+    def return_book(self, book_id):
+        if book_id in self.books:
+            [span_2](start_span)self.books[book_id]["status"] = "Available"[span_2](end_span)
+
